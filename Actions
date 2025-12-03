@@ -1,0 +1,56 @@
+
+    program to login using Actions (keys and mouse actions)
+
+package sasi;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
+
+
+public class ActionClass {
+
+	public static void main(String[] args) {
+		
+		String url= "https://demo.automationtesting.in/Alerts.html";
+		WebDriver browser=new ChromeDriver();
+		browser.get(url);
+		Actions action =new Actions(browser);
+		WebElement menu=browser.findElement(By.xpath("//a[text()='Widgets']"));
+		action.moveToElement(menu).perform();
+		WebElement subMenu=browser.findElement(By.xpath("//a[text()='Accordion']"));
+		action.moveToElement(subMenu).click().build().perform();
+
+	}
+
+}
+
+ select the username and password using keys actions
+
+
+package sasi;
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.openqa.selenium.By;
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.interactions.Actions;
+
+
+
+public class ActionClass {
+
+	public static void main(String[] args) {
+		
+		String url= "https://www.saucedemo.com/";
+		String userid="user-name";
+		String username="error_user";
+		WebDriver browser=new ChromeDriver();
+		browser.get(url);
+		Actions action =new Actions(browser);
+		WebElement usertxt=browser.findElement(By.id(userid));
+		action.sendKeys(usertxt,username).perform();
+
+	}
+}
+
